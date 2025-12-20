@@ -2,8 +2,17 @@
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:local="clr-namespace:DemoExamAttempt_2"
-             StartupUri="MainWindow.xaml">
+             StartupUri="Auth.xaml">
     <Application.Resources>
-         
+        <ResourceDictionary>
+            <Color x:Key="Accent">MediumSpringGreen</Color>
+            <Color x:Key="Main">#FFFFFF</Color>
+            <Color x:Key="Second">#7FFF00</Color>
+            <Color x:Key="Discount">#2E8B57</Color>
+            <SolidColorBrush x:Key="MainBr" Color="{StaticResource Main}"/>
+            <SolidColorBrush x:Key="SecondBr" Color="{StaticResource Second}"/>
+            <SolidColorBrush x:Key="AccentBr" Color="{StaticResource Accent}"/>
+            <SolidColorBrush x:Key="DiscountBr" Color="{StaticResource Discount}"/>
+        </ResourceDictionary>
     </Application.Resources>
 </Application>
