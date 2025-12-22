@@ -33,7 +33,7 @@
         <Label Content="Количество на складе" FontFamily="Times New Roman" HorizontalAlignment="Left" Margin="30,217,0,0" VerticalAlignment="Top" RenderTransformOrigin="0.27,0.491" Height="26"/>
         <TextBox x:Name="DescriptionBox" HorizontalAlignment="Left" FontFamily="Times New Roman" Margin="184,247,0,0" TextWrapping="Wrap"  VerticalAlignment="Top" Width="267" Height="30"/>
         <Label Content="Описание" FontFamily="Times New Roman" HorizontalAlignment="Left" Margin="184,217,0,0" VerticalAlignment="Top" RenderTransformOrigin="0.27,0.491" Height="26"/>
-        <Label Content="Фото" FontFamily="Times New Roman" HorizontalAlignment="Left" Margin="484,212,0,0" VerticalAlignment="Top" RenderTransformOrigin="0.27,0.491" Height="26"/>
+        <Label x:Name="PhotoLabel" Content="Фото" FontFamily="Times New Roman" HorizontalAlignment="Left" Margin="484,217,0,0" VerticalAlignment="Top" RenderTransformOrigin="0.27,0.491" Height="26" Grid.ColumnSpan="3" Width="120"/>
         <Button x:Name="ChooseButton" Content="Выбрать файл" HorizontalAlignment="Left" FontFamily="Times New Roman" Margin="484,248,0,0" VerticalAlignment="Top" Width="120" Height="29" Click="Choose_Click" Grid.ColumnSpan="3" Background="{DynamicResource AccentBr}"/>
         <Button x:Name="AddEditButton" FontFamily="Times New Roman" Content="Добавить" HorizontalAlignment="Left" Margin="30,324,0,0" VerticalAlignment="Top" Width="120" Height="55" Background="{DynamicResource AccentBr}" Click="AddEditButton_Click"/>
         <Button x:Name="DeleteButton" Content="Удалить" HorizontalAlignment="Left" Margin="484,324,0,0" VerticalAlignment="Top" Width="120" Height="55" Click="DeleteButton_Click" Grid.ColumnSpan="3" FontFamily="Times New Roman" Background="{DynamicResource AccentBr}"/>

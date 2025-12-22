@@ -72,7 +72,11 @@ namespace DemoExamAttempt_2
 
         private void UserControl_MouseDoubleClick(object sender, System.Windows.Input.MouseButtonEventArgs e)
         {
-            AddEditWindow wnd = new AddEditWindow()
+            AddEditWindow wnd = new AddEditWindow(
+                true, 
+                CurrentGood.Id, 
+                CurrentGood
+            )
             {
                 Owner = Application.Current.MainWindow
             };

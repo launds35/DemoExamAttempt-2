@@ -1,30 +1,23 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.ComponentModel;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
 using DemoExamAttempt_2.Models;
+
 
 namespace DemoExamAttempt_2
 {
     /// <summary>
     /// Логика взаимодействия для MainWindow.xaml
     /// </summary>
+    
     public partial class MainWindow : Window
     {
         private User CurrentUser {  get; set; }
-        private List<Good> Goods { get; set; }
+        public List<Good> Goods { get; set; }
         private ICollectionView goodsView;
+
         public MainWindow(User user)
         {
             InitializeComponent();
@@ -33,7 +26,6 @@ namespace DemoExamAttempt_2
             goodsView = CollectionViewSource.GetDefaultView(Goods);
             goodsView.Filter += FilterGood;
             LoadGoods();
-
             if (CurrentUser == null)
             {
                 FullNameLabel.Visibility = Visibility.Collapsed;
@@ -52,6 +44,13 @@ namespace DemoExamAttempt_2
 
             }
         }
+
+        
+        public int GetNextId()
+        {
+            return Crud.GetMaxId() + 1; 
+        }
+
         private void InitFilterBox()
         {
             List<ComboBoxItems> items = new List<ComboBoxItems>();
@@ -106,7 +105,13 @@ namespace DemoExamAttempt_2
 
             return searchMatch && providerMatch;
         }
+        public void AddGood(object obj)
+        {
+            if (!(obj is Good good))
+                return; 
 
+            Goods.Add(good);
+        }
         private void LoadGoods()
         {
             if(!(Goods is null)){
@@ -115,7 +120,7 @@ namespace DemoExamAttempt_2
                 foreach (Good good in goodsView)
                 {
                     var item = new UserControl1(good, CurrentUser is null ? 0 : CurrentUser.RoleId);
-                    item.Edited += LoadGoods;
+                    item.Edited += RefreshGoods;
                     ItemsPanel.Children.Add(item);
                 }
             }
@@ -125,6 +130,23 @@ namespace DemoExamAttempt_2
             }
             
         }
+
+        private void RefreshGoods()
+        {
+            if (!(Goods is null))
+            {
+                Goods = Crud.GetGoods();
+                ItemsPanel.Children.Clear();
+                foreach (Good good in Goods)
+                {
+                    var item = new UserControl1(good, CurrentUser is null ? 0 : CurrentUser.RoleId);
+                    item.Edited += RefreshGoods;
+                    ItemsPanel.Children.Add(item);
+                }
+            }
+
+        }
+
         private void InitRoleComponents()
         {
             if (CurrentUser.RoleId == 1) 
@@ -134,7 +156,7 @@ namespace DemoExamAttempt_2
             else if (CurrentUser.RoleId == 2)
             {
                 this.Title = "Главное окно (Менеджер)";
-
+                AddButton.Visibility = Visibility.Collapsed;
             }
             else if (CurrentUser.RoleId == 3)
             {
@@ -142,6 +164,7 @@ namespace DemoExamAttempt_2
                 Search.Visibility = Visibility.Collapsed;
                 Filter.Visibility = Visibility.Collapsed;
                 Sorting.Visibility = Visibility.Collapsed;
+                AddButton.Visibility = Visibility.Collapsed;
             }
         }
         private void ExitButton_Click(object sender, RoutedEventArgs e)
@@ -151,7 +174,12 @@ namespace DemoExamAttempt_2
 
         private void AddButton_Click(object sender, RoutedEventArgs e)
         {
-
+            AddEditWindow wnd = new AddEditWindow(false, GetNextId(), null)
+            {
+                Owner = Application.Current.MainWindow
+            };
+            wnd.Closed += (s, args) => RefreshGoods();
+            wnd.ShowDialog();
         }
 
         private void Filter_SelectionChanged(object sender, SelectionChangedEventArgs e)
@@ -181,9 +209,11 @@ namespace DemoExamAttempt_2
             switch (Sorting.SelectedIndex)
             {
                 case 1:
-                    goodsView.SortDescriptions.Add(new SortDescription(nameof(Good.Count), ListSortDirection.Ascending)); break;
+                    goodsView.SortDescriptions.Add(new SortDescription(nameof(Good.Count), ListSortDirection.Ascending)); 
+                    break;
                 case 2:
-                    goodsView.SortDescriptions.Add(new SortDescription(nameof(Good.Count), ListSortDirection.Descending)); break;
+                    goodsView.SortDescriptions.Add(new SortDescription(nameof(Good.Count), ListSortDirection.Descending)); 
+                    break;
             }
             goodsView.Refresh();
             LoadGoods();
