@@ -1,6 +1,8 @@
 ﻿using DemoExamAttempt_2.Models;
+using Microsoft.Win32;
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Reflection.Emit;
 using System.Text;
@@ -12,7 +14,6 @@ using System.Windows.Documents;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
-using System.Windows.Shapes;
 
 namespace DemoExamAttempt_2
 {
@@ -21,8 +22,11 @@ namespace DemoExamAttempt_2
     /// </summary>
     public partial class AddEditWindow : Window
     {
-        bool IsEdited;
-        int CurrentId;
+        private bool IsEdited;
+        private int CurrentId;
+        private BitmapEncoder Encoder = null;
+        private string TargetPath = null;
+        private string FileName = null;
 
         public AddEditWindow(
             bool isEdited, 
@@ -67,15 +71,22 @@ namespace DemoExamAttempt_2
                 DiscountBox.Text = good.Discount.ToString();
                 CountBox.Text = good.Count.ToString();
                 DescriptionBox.Text = good.Description;
-                PhotoLabel.Content += $" ({good.Photo})";
+                if (good.Photo != null)
+                {
+                    PhotoLabel.Content += $" ({good.Photo})";
+                }
+                else
+                {
+                    PhotoLabel.Content += $" (Отсутствует)";
+                }
 
                 for (int i = 0; i < categories.Count; i++)
-                {
-                    if (categories[i].Name == good.Category)
                     {
-                        CategoryBox.SelectedIndex = i;
+                        if (categories[i].Name == good.Category)
+                        {
+                            CategoryBox.SelectedIndex = i;
+                        }
                     }
-                }
                 for (int i = 0; i < labels.Count; i++)
                 {
                     if (labels[i].Name == good.Label)
@@ -112,7 +123,51 @@ namespace DemoExamAttempt_2
 
         private void Choose_Click(object sender, RoutedEventArgs e)
         {
-            
+            try
+            {
+                OpenFileDialog openFileDialog = new OpenFileDialog();
+                openFileDialog.Title = "Выберите изображение";
+                openFileDialog.Filter = "Изображения (*.jpg;*.png)|*.jpg;*.png";
+                openFileDialog.Multiselect = false;
+
+                if(openFileDialog.ShowDialog() != true)
+                {
+                    return;
+                }
+
+                string sourcePath = openFileDialog.FileName;
+                string pictureDir = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Pictures");
+                Directory.CreateDirectory(pictureDir);
+
+                FileName = $"{CurrentId}.jpg";
+                TargetPath = Path.Combine(pictureDir, FileName);
+
+                //Изменение разрешения изображения
+                BitmapImage bitmap = new BitmapImage();
+
+                using(FileStream fs = new FileStream(sourcePath, FileMode.Open, FileAccess.Read))
+                {
+                    bitmap.BeginInit();
+                    bitmap.CacheOption = BitmapCacheOption.OnLoad;
+                    bitmap.StreamSource = fs;
+                    bitmap.DecodePixelHeight = 200;
+                    bitmap.DecodePixelWidth = 300;
+                    bitmap.EndInit();
+                }
+
+                //Сохранение нового изображения
+                Encoder = new JpegBitmapEncoder();
+
+                Encoder.Frames.Add(BitmapFrame.Create(bitmap));
+
+                PhotoLabel.Content = $"Фото ({FileName})";
+
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message.ToString(), "Ошибка работы с файлом", MessageBoxButton.OK, MessageBoxImage.Warning);
+
+            }
         }
 
         private void AddEditButton_Click(object sender, RoutedEventArgs e)
@@ -136,7 +191,7 @@ namespace DemoExamAttempt_2
                     Discount = Convert.ToInt32(DiscountBox.Text),
                     Count = Convert.ToInt32(CountBox.Text),
                     Description = DescriptionBox.Text,
-                    Photo = null
+                    Photo = FileName
                 };
 
                 var result = false;
@@ -149,7 +204,15 @@ namespace DemoExamAttempt_2
                 {
                     result = Crud.AddGood(good);
                 }
-                
+
+                if (Encoder != null)
+                {
+                    using (FileStream fs = new FileStream(TargetPath, FileMode.Create, FileAccess.Write))
+                    {
+                        Encoder.Save(fs);
+                    }
+                }
+
                 if (result)
                 {
                     MessageBox.Show("Успех!");
