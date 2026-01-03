@@ -19,7 +19,7 @@
         <ComboBox x:Name="LabelBox" HorizontalAlignment="Left" Margin="184,88,0,0" FontFamily="Times New Roman" VerticalAlignment="Top" Width="120"/>
         <Label Content="Наименование" HorizontalAlignment="Left" FontFamily="Times New Roman" Margin="184,60,0,0" VerticalAlignment="Top" RenderTransformOrigin="0.27,0.491"/>
         <Label Content="Единица измерения" HorizontalAlignment="Left" FontFamily="Times New Roman" Margin="331,60,0,0" VerticalAlignment="Top" RenderTransformOrigin="0.27,0.491"/>
-        <TextBox x:Name="PriceBox" HorizontalAlignment="Left" Margin="484,90,0,0" FontFamily="Times New Roman" TextWrapping="Wrap" VerticalAlignment="Top" Width="120" Height="20" Grid.ColumnSpan="3"/>
+        <TextBox x:Name="PriceBox" HorizontalAlignment="Left" Margin="484,90,0,0" FontFamily="Times New Roman" TextWrapping="Wrap" VerticalAlignment="Top" Width="120" Height="20" Grid.ColumnSpan="3" PreviewTextInput="PriceBox_PreviewTextInput"/>
         <Label Content="Цена:&#xD;&#xA;" HorizontalAlignment="Left" FontFamily="Times New Roman" Margin="484,60,0,0" VerticalAlignment="Top" RenderTransformOrigin="0.27,0.491" Height="26"/>
         <Label Content="Поставщик" HorizontalAlignment="Left" FontFamily="Times New Roman" Margin="30,130,0,0" VerticalAlignment="Top" RenderTransformOrigin="0.27,0.491"/>
         <ComboBox x:Name="ProviderBox" HorizontalAlignment="Left" FontFamily="Times New Roman" Margin="30,161,0,0" VerticalAlignment="Top" Width="120"/>
@@ -27,9 +27,9 @@
         <ComboBox x:Name="FabricBox" HorizontalAlignment="Left" FontFamily="Times New Roman" Margin="184,161,0,0" VerticalAlignment="Top" Width="120"/>
         <Label Content="Категория товара" FontFamily="Times New Roman" HorizontalAlignment="Left" Margin="331,130,0,0" VerticalAlignment="Top" RenderTransformOrigin="0.27,0.491"/>
         <ComboBox x:Name="CategoryBox" HorizontalAlignment="Left" FontFamily="Times New Roman" Margin="331,161,0,0" VerticalAlignment="Top" Width="120"/>
-        <TextBox x:Name="DiscountBox" HorizontalAlignment="Left" FontFamily="Times New Roman" Margin="484,160,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="120" Height="23" Grid.ColumnSpan="3"/>
+        <TextBox x:Name="DiscountBox" HorizontalAlignment="Left" FontFamily="Times New Roman" Margin="484,160,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="120" Height="23" Grid.ColumnSpan="3" PreviewTextInput="DiscountBox_PreviewTextInput"/>
         <Label Content="Скидка" FontFamily="Times New Roman" HorizontalAlignment="Left" Margin="484,130,0,0" VerticalAlignment="Top" RenderTransformOrigin="0.27,0.491" Height="26"/>
-        <TextBox x:Name="CountBox" HorizontalAlignment="Left" FontFamily="Times New Roman" Margin="30,247,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="120" Height="30"/>
+        <TextBox x:Name="CountBox" HorizontalAlignment="Left" FontFamily="Times New Roman" Margin="30,247,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="120" Height="30" PreviewTextInput="CountBox_PreviewTextInput"/>
         <Label Content="Количество на складе" FontFamily="Times New Roman" HorizontalAlignment="Left" Margin="30,217,0,0" VerticalAlignment="Top" RenderTransformOrigin="0.27,0.491" Height="26"/>
         <TextBox x:Name="DescriptionBox" HorizontalAlignment="Left" FontFamily="Times New Roman" Margin="184,247,0,0" TextWrapping="Wrap"  VerticalAlignment="Top" Width="267" Height="30"/>
         <Label Content="Описание" FontFamily="Times New Roman" HorizontalAlignment="Left" Margin="184,217,0,0" VerticalAlignment="Top" RenderTransformOrigin="0.27,0.491" Height="26"/>

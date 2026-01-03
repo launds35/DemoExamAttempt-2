@@ -249,5 +249,34 @@ namespace DemoExamAttempt_2
                  
             }
         }
+
+        private void PriceBox_PreviewTextInput(object sender, TextCompositionEventArgs e)
+        {
+            if(!char.IsDigit(e.Text, 0) &&  e.Text != ".")
+            {
+                e.Handled = true;
+            }
+            TextBox textBox = sender as TextBox;
+            if (e.Text == "." && textBox.Text.Contains(".")) 
+            {
+                e.Handled = true;
+            }
+        }
+
+        private void DiscountBox_PreviewTextInput(object sender, TextCompositionEventArgs e)
+        {
+            if (!char.IsDigit(e.Text, 0))
+            {
+                e.Handled = true;
+            }
+        }
+
+        private void CountBox_PreviewTextInput(object sender, TextCompositionEventArgs e)
+        {
+            if (!char.IsDigit(e.Text, 0))
+            {
+                e.Handled = true;
+            }
+        }
     }
 }
