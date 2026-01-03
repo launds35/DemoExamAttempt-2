@@ -232,6 +232,11 @@ namespace DemoExamAttempt_2
             {
                 Crud.DeleteGood(CurrentId);
                 MessageBox.Show("Удалено", "Успех", MessageBoxButton.OK, MessageBoxImage.Information);
+                string targetPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Pictures", $"{CurrentId}.jpg");
+                if (File.Exists(targetPath)) 
+                {
+                    File.Delete(targetPath);
+                }
                 IdLabel.Content = "";
                 ArticleBox.Text = "";
                 UnitOfMeasureBox.Text = "";
